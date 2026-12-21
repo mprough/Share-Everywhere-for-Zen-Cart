@@ -1,6 +1,8 @@
 # Share Everywhere for Zen Cart
 
-**Download the install ZIP:** [Share-Everywhere-for-Zen-Cart-1.0.6.zip](https://github.com/mprough/Share-Everywhere-for-Zen-Cart/releases/download/v1.0.6/Share-Everywhere-for-Zen-Cart-1.0.6.zip). Extract it on your computer and follow the installation instructions below.
+**Download the install ZIP:** [Share-Everywhere-v1.0.8.zip](./dist/Share-Everywhere-v1.0.8.zip?raw=true). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
+
+Includes Zen Cart 2.0.2, 2.1.1 and 2.2.3. Use PHP 8.6 only on a compatible Zen Cart release.
 
 
 Share Everywhere is a free plugin for Zen Cart ecommerce software. It adds configurable product sharing, messaging, bookmarks, and store profile buttons to product pages.
@@ -10,14 +12,14 @@ Share Everywhere is a free plugin for Zen Cart ecommerce software. It adds confi
 | Zen Cart | PHP |
 | --- | --- |
 | 2.0.x and 2.1.x | 8.0 through 8.3 |
-| 2.2.x | 8.2 through 8.5 |
+| 2.2.x | 8.2 through 8.6 where supported |
 
 Use [Zen Cart's server requirements](https://docs.zen-cart.com/user/first_steps/server_requirements/) for your installed release. The package uses Plugin Manager and supports the standard product-page hooks in Bootstrap and Responsive Classic.
 
 ## Install and configure
 
-1. Copy the contents of `files/zc_plugins/` into the store's `zc_plugins/` directory.
-2. In Zen Cart admin, open **Modules > Plugin Manager** and install **Share Everywhere for Zen Cart 1.0.6**.
+1. Copy the contents of `catalog/zc_plugins/` into the store's `zc_plugins/` directory.
+2. In Zen Cart admin, open **Modules > Plugin Manager** and install **Share Everywhere for Zen Cart 1.0.8**.
 3. Open **Catalog > Share Everywhere**, choose a layout, and enable the destinations you want.
 4. Select **Enable on product pages**, save, and open an enabled product page.
 

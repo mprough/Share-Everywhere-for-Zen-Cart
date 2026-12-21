@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.8 - 2026-12-21
+
+- Add Zen Cart 2.0.2, 2.1.1 and 2.2.3 metadata, PHP 8.6 checks and catalog/zc_plugins packaging.
+- Normalize escaped ampersands in labels and URLs before validating settings so repeated saves preserve query parameters.
+
 ## 1.0.6
 
 - Prepare the free public package with updated compatibility, installation, and support documentation.
