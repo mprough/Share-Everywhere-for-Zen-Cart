@@ -25,11 +25,11 @@ function check(bool $passed, string $message): void
     }
 }
 
-$root = dirname(__DIR__) . '/files/zc_plugins/ShareEverywhere/v1.0.8';
+$root = dirname(__DIR__) . '/files/zc_plugins/ShareEverywhere/v1.0.9';
 require $root . '/lib/ShareEverywhere.php';
 $manifest = require $root . '/manifest.php';
 check($manifest['pluginVersion'] === 'v' . ShareEverywhere::VERSION, 'Version mismatch.');
-check($manifest['pluginId'] === 0, 'Unlisted plugins still need a Plugin Manager ID field.');
+check($manifest['pluginId'] === 3022, 'Incorrect Library ID.');
 $settings = ShareEverywhere::defaults();
 check(!$settings['enabled'], 'Plugin should start disabled.');
 $appearanceErrors = [];
@@ -89,16 +89,26 @@ ob_start();
 require $root . '/lib/storefront.php';
 $html = ob_get_clean();
 check(str_contains($html, '&lt;Share&gt;'), 'Custom label was not escaped.');
-check(str_contains($html, '/store/zc_plugins/ShareEverywhere/v1.0.8/assets/storefront.js'), 'Asset path is incorrect.');
+check(str_contains($html, '/store/zc_plugins/ShareEverywhere/v1.0.9/assets/storefront.js'), 'Asset path is incorrect.');
 check(!str_contains($html, 'qrcode.js'), 'QR code library loaded while the QR button was disabled.');
 echo "Product data, URL validation, settings, and storefront rendering checks passed.\n";
 
 $errors = [];
-$sample = ShareEverywhere::normalize(['label'=>'Tea &amp;amp; coffee', 'custom'=>[
+define(ShareEverywhere::KEY, json_encode(['label'=>'Tea &amp;amp; coffee', 'custom'=>[
     ['label'=>'A &amp; B','url'=>'https://example.org/share?url={url}&amp;amp;title={title}']
-]], $errors);
-check(!$errors && $sample['label'] === 'Tea & coffee', 'Repeated escaping in share labels');
+]]));
+$sample = ShareEverywhere::settings();
+check($sample['label'] === 'Tea & coffee', 'Repeated escaping in share labels');
 $product = ['url'=>'https://store.example/p?a=1&b=two%20words','title'=>'A & B + C','image'=>''];
 $link = ShareEverywhere::expand($sample['custom'][0]['url'], $product);
 parse_str(parse_url($link, PHP_URL_QUERY), $query);
 check($query === ['url'=>$product['url'], 'title'=>$product['title']], 'Share parameters did not round trip');
+
+foreach (['Tea "special" <3 > & &amp;', str_repeat('茶', 100), str_repeat('Ж', 100), str_repeat('😀', 100)] as $expected) {
+    $value = $expected . (str_starts_with($expected, 'Tea') ? '' : 'X');
+    $result = ShareEverywhere::normalize(['label' => $value, 'custom' => [
+        ['label' => $value, 'url' => 'https://example.org/?url={url}']
+    ]], $errors);
+    check(!$errors && $result['label'] === $expected && $result['custom'][0]['label'] === $expected,
+        'Title or custom label changed during normalization.');
+}

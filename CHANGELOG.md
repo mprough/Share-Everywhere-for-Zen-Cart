@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.9 - 2026-12-22
+
+- Preserve quotes, angle brackets, ampersands and literal entity text across repeated saves.
+- Count Unicode characters in the share title and custom labels, including newly added buttons.
+- Support Zen Cart 2.0.0 installation without newer configuration helpers.
+- Clear obsolete profile mappings on uninstall, set Library ID 3022 and add the forum link.
+
 ## 1.0.8 - 2026-12-21
 
 - Add Zen Cart 2.0.2, 2.1.1 and 2.2.3 metadata, PHP 8.6 checks and catalog/zc_plugins packaging.

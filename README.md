@@ -1,6 +1,6 @@
 # Share Everywhere for Zen Cart
 
-**Download the install ZIP:** [Share-Everywhere-v1.0.8.zip](./dist/Share-Everywhere-v1.0.8.zip?raw=true). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
+[Share Everywhere in the Zen Cart Plugins Library](https://www.zen-cart.com/plugins/share-everywhere). Extract the ZIP and merge the contents of `catalog/` into your store root. Use Plugin Manager to install or upgrade. Do not uninstall first.
 
 Includes Zen Cart 2.0.2, 2.1.1 and 2.2.3. Use PHP 8.6 only on a compatible Zen Cart release.
 
@@ -19,7 +19,7 @@ Use [Zen Cart's server requirements](https://docs.zen-cart.com/user/first_steps/
 ## Install and configure
 
 1. Copy the contents of `catalog/zc_plugins/` into the store's `zc_plugins/` directory.
-2. In Zen Cart admin, open **Modules > Plugin Manager** and install **Share Everywhere for Zen Cart 1.0.8**.
+2. In Zen Cart admin, open **Modules > Plugin Manager** and install **Share Everywhere for Zen Cart 1.0.9**.
 3. Open **Catalog > Share Everywhere**, choose a layout, and enable the destinations you want.
 4. Select **Enable on product pages**, save, and open an enabled product page.
 
@@ -46,6 +46,8 @@ Enter a product ID and choose **Prepare test links** to test the custom destinat
 
 Upload the new version and use **Modules > Plugin Manager** to upgrade the existing installation in place. Settings are stored in one plugin-owned configuration row and preserved by the upgrade handler. Uninstall in Plugin Manager removes that row and the Catalog menu registration. The plugin creates no tables and requires no collation changes.
 
+Review your title, custom labels and links after upgrading. The plugin repairs common HTML encoding from older saves. Re-enter any text previously cut short or intentionally written as an HTML entity. Titles and custom labels allow 100 Unicode characters each.
+
 ## Troubleshooting
 
 - If the widget is missing, confirm the plugin is installed, **Enable on product pages** is selected, and at least one applicable button is enabled.
@@ -55,7 +57,7 @@ Upload the new version and use **Modules > Plugin Manager** to upgrade the exist
 
 ## Support and license
 
-Maintained by Melanie Prough, [PRO-Webs, Inc.](https://pro-webs.net/). Report reproducible issues and security concerns through the [PRO-Webs helpdesk](https://prowebsinc.zohodesk.com/portal/en/newticket). Source and change history are available in the [Share Everywhere repository](https://github.com/mprough/Share-Everywhere-for-Zen-Cart).
+Maintained by Melanie Prough, [PRO-Webs, Inc.](https://pro-webs.net/). For free support and bug reports, use the [official Share Everywhere support thread](https://www.zen-cart.com/threads/207483). Send security concerns privately through the [PRO-Webs helpdesk](https://prowebsinc.zohodesk.com/portal/en/newticket). Source and change history are available in the [Share Everywhere repository](https://github.com/mprough/Share-Everywhere-for-Zen-Cart).
 
 The plugin is available as a free download under [GPL v2](LICENSE) and is distributed without warranty. Installation Extra. Configuration and customization are available separately.
 
