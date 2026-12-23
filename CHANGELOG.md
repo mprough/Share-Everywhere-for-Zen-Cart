@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.10 - 2026-12-23
+
+- Keep the cursor and existing text in place when a full share title or custom label is edited. Preserve the rest of the field when pasting or replacing a selection.
+
 ## 1.0.9 - 2026-12-22
 
 - Preserve quotes, angle brackets, ampersands and literal entity text across repeated saves.

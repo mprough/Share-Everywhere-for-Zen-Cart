@@ -19,7 +19,7 @@ Use [Zen Cart's server requirements](https://docs.zen-cart.com/user/first_steps/
 ## Install and configure
 
 1. Copy the contents of `catalog/zc_plugins/` into the store's `zc_plugins/` directory.
-2. In Zen Cart admin, open **Modules > Plugin Manager** and install **Share Everywhere for Zen Cart 1.0.9**.
+2. In Zen Cart admin, open **Modules > Plugin Manager** and install **Share Everywhere for Zen Cart 1.0.10**.
 3. Open **Catalog > Share Everywhere**, choose a layout, and enable the destinations you want.
 4. Select **Enable on product pages**, save, and open an enabled product page.
 
@@ -46,7 +46,7 @@ Enter a product ID and choose **Prepare test links** to test the custom destinat
 
 Upload the new version and use **Modules > Plugin Manager** to upgrade the existing installation in place. Settings are stored in one plugin-owned configuration row and preserved by the upgrade handler. Uninstall in Plugin Manager removes that row and the Catalog menu registration. The plugin creates no tables and requires no collation changes.
 
-Review your title, custom labels and links after upgrading. The plugin repairs common HTML encoding from older saves. Re-enter any text previously cut short or intentionally written as an HTML entity. Titles and custom labels allow 100 Unicode characters each.
+Review your title, custom labels and links after upgrading. The plugin repairs common HTML encoding from older saves. Re-enter any text previously cut short or intentionally written as an HTML entity. Titles and custom labels allow 100 Unicode characters each. At the limit, select text to replace it or delete characters to make space. Pasting inserts only what fits and keeps the text after the cursor.
 
 ## Troubleshooting
 

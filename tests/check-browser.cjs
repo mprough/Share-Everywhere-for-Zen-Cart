@@ -12,7 +12,7 @@ async function main() {
         ['?appearance=small', fixture('small', 'brand', '0')],
         ['?appearance=large', fixture('large', 'custom', '0')],
     ]);
-    const plugin = path.join(__dirname, '..', 'files', 'zc_plugins', 'ShareEverywhere', 'v1.0.9');
+    const plugin = path.join(__dirname, '..', 'files', 'zc_plugins', 'ShareEverywhere', 'v1.0.10');
     const browser = await chromium.launch();
     try {
         const page = await browser.newPage({viewport: {width: 1100, height: 800}});
@@ -26,8 +26,8 @@ async function main() {
                 await route.abort();
             } else if (url.pathname === '/duck') {
                 await route.fulfill({contentType: 'text/html', body: html.get(url.search) ?? html.get('')});
-            } else if (url.pathname.startsWith('/zc_plugins/ShareEverywhere/v1.0.9/assets/')) {
-                await route.fulfill({path: path.join(plugin, url.pathname.split('/v1.0.9/')[1])});
+            } else if (url.pathname.startsWith('/zc_plugins/ShareEverywhere/v1.0.10/assets/')) {
+                await route.fulfill({path: path.join(plugin, url.pathname.split('/v1.0.10/')[1])});
             } else {
                 await route.fulfill({status: 404});
             }
@@ -88,6 +88,41 @@ async function main() {
         assert.equal(await facebook.isVisible(), true);
         assert.deepEqual(remoteRequests, []);
         assert.deepEqual(errors, []);
+        // Exercise both pre-rendered and dynamically added fields with the production script.
+        const admin = await browser.newPage();
+        await admin.setContent(`
+            <input id="title" data-se-characters="100" maxlength="200">
+            <div id="se-custom-links" data-limit="20"></div>
+            <template id="se-custom-template"><div data-se-custom>
+                <input name="row[__index__][label]" data-se-characters="100" maxlength="200">
+            </div></template>
+            <button id="se-add-custom">Add</button>`);
+        await admin.addScriptTag({path: path.join(plugin, 'assets/admin.js')});
+        await admin.click('#se-add-custom');
+        for (const field of await admin.locator('[data-se-characters]').all()) {
+            const select = (start, end = start) => field.evaluate((el, range) => {
+                el.focus();
+                el.setSelectionRange(...range);
+            }, [start, end]);
+            const state = () => field.evaluate(el => [el.value, el.selectionStart, el.selectionEnd]);
+            for (const ch of ['A', 'Ж', '猫', '😀']) {
+                const value = ch.repeat(99) + 'Z';
+                await field.fill(value);
+                for (const pos of [0, 25 * ch.length, value.length]) {
+                    await select(pos);
+                    await admin.keyboard.type('xy');
+                    assert.deepEqual(await state(), [value, pos, pos]);
+                }
+                const pos = 25 * ch.length;
+                await select(pos, pos + ch.length);
+                await admin.keyboard.insertText('🎁語');
+                assert.deepEqual(await state(), [ch.repeat(25) + '🎁' + ch.repeat(73) + 'Z', pos + 2, pos + 2]);
+                await field.press('Backspace');
+                await admin.keyboard.type('ab');
+                assert.deepEqual(await state(), [ch.repeat(25) + 'a' + ch.repeat(73) + 'Z', pos + 1, pos + 1]);
+            }
+        }
+        await admin.close();
     } finally {
         await browser.close();
     }
